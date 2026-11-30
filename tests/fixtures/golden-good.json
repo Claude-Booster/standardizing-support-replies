@@ -1,0 +1,15 @@
+{
+  "confidence": "high",
+  "counts": {
+    "high": 0,
+    "info": 0,
+    "low": 0,
+    "medium": 0
+  },
+  "findings": [],
+  "kb_listed": [
+    "KB-2041"
+  ],
+  "status": "draft",
+  "verdict": "PASS"
+}

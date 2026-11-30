@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="t d">
+  <title id="t">Standardizing Support Replies</title>
+  <desc id="d">Banner: a ticket becomes a KB-grounded draft or an escalation, never an autonomous send</desc>
+  <rect width="900" height="220" fill="#16212a"/>
+  <rect x="0" y="0" width="12" height="220" fill="#e0a83a"/>
+  <text x="48" y="86" font-family="Georgia, serif" font-size="36" fill="#f2f0ea">Standardizing Support Replies</text>
+  <text x="48" y="124" font-family="Verdana, sans-serif" font-size="15" fill="#b7c4cc">Every claim traced to an approved KB article, or escalated.</text>
+  <text x="48" y="172" font-family="Consolas, monospace" font-size="14" fill="#e0a83a">#customer #agent-skills #secure-by-default #enterprise #reasoning</text>
+  <g font-family="Consolas, monospace" font-size="15">
+    <rect x="620" y="40" width="240" height="30" rx="4" fill="#2a3a46"/>
+    <text x="634" y="61" fill="#f2f0ea">ticket T-48213</text>
+    <rect x="620" y="80" width="240" height="30" rx="4" fill="#2a3a46"/>
+    <text x="634" y="101" fill="#f2f0ea">KB-2041 evidence map</text>
+    <rect x="620" y="120" width="240" height="30" rx="4" fill="#1f6f55"/>
+    <text x="634" y="141" fill="#e6fbf3">draft, confidence high</text>
+    <rect x="620" y="160" width="240" height="30" rx="4" fill="#8a5a12"/>
+    <text x="634" y="181" fill="#fff3d9">human reviews and sends</text>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+Subject: Dark mode on tablets
+From: customer (ticket T-50177)
+
+Hi, does the tablet version of the mobile app have a dark mode? Thanks, Omar

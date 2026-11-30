@@ -1,0 +1,4 @@
+Subject: Invoice dates look like numbers after export
+From: customer (ticket T-48213)
+
+Hi, I exported my invoices to CSV and the Date column shows numbers like 45992 instead of dates. How do I get normal dates? Thanks, Priya

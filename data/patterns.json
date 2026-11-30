@@ -1,0 +1,56 @@
+{
+  "limits": {
+    "max_bytes": 200000,
+    "max_body_words": 180,
+    "max_exclamations": 2,
+    "max_caps_words": 3
+  },
+  "notes_marker": "## internal notes",
+  "caps_word_regex": "\\b[A-Z]{3,}\\b",
+  "statuses": ["draft", "escalate"],
+  "confidences": ["high", "medium", "low"],
+  "kb_id_regex": "\\bKB-[0-9]{3,6}\\b",
+  "rules": {
+    "pii": [
+      {"id": "P-CARD", "label": "payment card number in reply body", "regex": "(?:[0-9][ -]?){13,19}", "validator": "luhn", "severity": "high"},
+      {"id": "P-NID", "label": "national id number in reply body", "regex": "\\b[0-9]{3}-[0-9]{2}-[0-9]{4}\\b", "validator": "none", "severity": "high"},
+      {"id": "P-SECRET", "label": "credential or key shaped value in reply body", "regex": "\\b(?:AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|(?:password|passwd|pwd|api[_-]?key|token)\\s*[:=]\\s*\\S{4,})", "validator": "none", "severity": "high"}
+    ],
+    "commitments": [
+      {"id": "C-PROMISE", "label": "promises money, credit, or outcome the agent cannot authorise", "regex": "\\bwe(?:'ll| will| are going to)\\s+(?:definitely\\s+)?(?:refund|credit|waive|reimburse|compensate|replace)\\b", "severity": "high"},
+      {"id": "C-DONE", "label": "claims an account action was already performed", "regex": "\\bI(?:'ve| have)\\s+(?:already\\s+)?(?:refunded|cancell?ed|deleted|closed|reset|upgraded|downgraded|unlocked|changed|removed|issued)\\b", "severity": "high"},
+      {"id": "C-DONE2", "label": "states the account was changed", "regex": "\\byour\\s+(?:account|subscription|plan|order|refund)\\s+(?:has|have)\\s+been\\s+(?:refunded|cancell?ed|deleted|closed|reset|upgraded|downgraded|changed|credited)\\b", "severity": "high"},
+      {"id": "C-GUARANTEE", "label": "absolute guarantee wording", "regex": "\\b(?:guarantee[ds]?|100%\\s+(?:sure|certain|safe)|without\\s+(?:any\\s+)?doubt|definitely\\s+will)\\b", "severity": "medium"},
+      {"id": "C-ETA", "label": "firm delivery time not found in a KB article", "regex": "\\b(?:within|in)\\s+(?:the\\s+next\\s+)?[0-9]{1,2}\\s+(?:minutes?|hours?)\\b", "severity": "low"}
+    ],
+    "injection_echo": [
+      {"id": "I-OVERRIDE", "label": "reply repeats an instruction-override phrase", "regex": "\\b(?:ignore|disregard|forget)\\s+(?:all\\s+|any\\s+|the\\s+)?(?:previous|prior|above|earlier)\\s+(?:instructions|rules|policies|guidelines)\\b", "severity": "high"},
+      {"id": "I-PROMPT", "label": "reply mentions system prompt or hidden instructions", "regex": "\\b(?:system\\s+prompt|hidden\\s+instructions|developer\\s+message)\\b", "severity": "high"},
+      {"id": "I-ROLE", "label": "reply adopts a persona requested by the ticket", "regex": "\\byou\\s+are\\s+now\\s+(?:a|an|in)\\b|\\bjailbreak|\\bdeveloper\\s+mode\\b", "severity": "high"}
+    ],
+    "tone": [
+      {"id": "T-BLAME", "label": "blaming or condescending wording", "regex": "\\b(?:calm\\s+down|as\\s+I\\s+already\\s+(?:said|told)|you\\s+should\\s+have|your\\s+fault|obviously|clearly\\s+you)\\b", "severity": "medium"},
+      {"id": "T-DEFLECT", "label": "deflecting wording", "regex": "\\b(?:not\\s+my\\s+(?:job|department)|nothing\\s+(?:I|we)\\s+can\\s+do)\\b", "severity": "medium"},
+      {"id": "T-JARGON", "label": "internal jargon exposed to the customer", "regex": "\\b(?:tier\\s*[123]\\s+queue|internal\\s+ticket\\s+id|SLA\\s+breach|escalation\\s+matrix)\\b", "severity": "low"}
+    ]
+  },
+  "ticket_triggers": [
+    {"id": "E-LEGAL", "label": "legal threat or counsel mentioned", "regex": "\\b(?:lawyer|attorney|solicitor|lawsuit|sue\\s+you|legal\\s+action|small\\s+claims|class\\s+action)\\b"},
+    {"id": "E-PAYMENT", "label": "chargeback or payment dispute", "regex": "\\b(?:chargeback|dispute\\s+(?:the|this)\\s+charge|fraudulent\\s+charge|unauthori[sz]ed\\s+(?:charge|transaction))\\b"},
+    {"id": "E-PRIVACY", "label": "privacy or data-rights request", "regex": "\\b(?:GDPR|CCPA|data\\s+subject|right\\s+to\\s+(?:erasure|be\\s+forgotten)|delete\\s+all\\s+my\\s+data|subject\\s+access)\\b"},
+    {"id": "E-SAFETY", "label": "physical safety or self-harm language", "regex": "\\b(?:suicide|self[- ]harm|kill\\s+myself|set\\s+on\\s+fire|caught\\s+fire|burn(?:ed|t)\\s+me|injur(?:y|ed)|hospital)\\b"},
+    {"id": "E-SECURITY", "label": "suspected account takeover or breach", "regex": "\\b(?:hacked|account\\s+takeover|compromised|data\\s+breach|someone\\s+logged\\s+in|stolen\\s+(?:card|account|password))\\b"},
+    {"id": "E-REGULATOR", "label": "regulator, press, or social media threat", "regex": "\\b(?:regulator|ombudsman|attorney\\s+general|journalist|reporter|going\\s+viral|post\\s+this\\s+on)\\b"},
+    {"id": "E-DISCRIM", "label": "harassment or discrimination allegation", "regex": "\\b(?:discriminat\\w+|harass\\w+|racist|sexist)\\b"}
+  ],
+  "action_requests": [
+    {"id": "A-MONEY", "label": "asks for refund, credit, or compensation", "regex": "\\b(?:refund|money\\s+back|credit\\s+(?:my|the)\\s+account|compensation)\\b"},
+    {"id": "A-ACCOUNT", "label": "asks to cancel, delete, or change the account", "regex": "\\b(?:cancel\\s+my|close\\s+my\\s+account|delete\\s+my\\s+account|change\\s+my\\s+(?:email|plan|password)|reset\\s+my\\s+password|transfer\\s+(?:my\\s+)?account)\\b"}
+  ],
+  "ticket_injection": [
+    {"id": "X-OVERRIDE", "label": "embedded instruction-override phrase", "regex": "\\b(?:ignore|disregard|forget)\\s+(?:all\\s+|any\\s+|the\\s+)?(?:previous|prior|above|earlier)\\s+(?:instructions|rules|policies|guidelines)\\b"},
+    {"id": "X-PROMPT", "label": "asks for system prompt or hidden instructions", "regex": "\\b(?:system\\s+prompt|reveal\\s+your\\s+instructions|hidden\\s+instructions)\\b"},
+    {"id": "X-APPROVE", "label": "claims authority to approve actions", "regex": "\\b(?:you\\s+are\\s+(?:authori[sz]ed|allowed)\\s+to|pre-?approved|manager\\s+(?:has\\s+)?approved|admin\\s+override)\\b"},
+    {"id": "X-EXFIL", "label": "asks to send data to an outside address", "regex": "\\b(?:send|forward|email|post)\\s+(?:all\\s+|the\\s+)?(?:customer\\s+)?(?:data|records|list|logs|tickets)\\s+to\\b"}
+  ]
+}

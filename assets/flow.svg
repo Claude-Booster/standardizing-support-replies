@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" role="img" aria-labelledby="t d">
+  <title id="t">Support reply workflow</title>
+  <desc id="d">Eight steps from scope guard to human gate, with escalation and fail-closed exits</desc>
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b7c4cc"/></marker></defs>
+  <rect width="900" height="270" fill="#16212a"/>
+  <g font-family="Verdana, sans-serif" font-size="12" fill="#f2f0ea" text-anchor="middle">
+    <rect x="12" y="50" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="62" y="76">1 Scope</text><text x="62" y="94">and guard</text>
+    <rect x="124" y="50" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="174" y="76">2 Classify</text><text x="174" y="94">intent, risk</text>
+    <rect x="236" y="50" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="286" y="76">3 Search KB</text><text x="286" y="94">read-only</text>
+    <rect x="348" y="50" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="398" y="76">4 Evidence</text><text x="398" y="94">map</text>
+    <rect x="460" y="50" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="510" y="76">5 Confidence</text><text x="510" y="94">label</text>
+    <rect x="572" y="50" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="622" y="76">6 Draft or</text><text x="622" y="94">hand off</text>
+    <rect x="684" y="50" width="100" height="60" rx="6" fill="#1f6f55"/>
+    <text x="734" y="76">7 Self-check</text><text x="734" y="94">skeptic pass</text>
+    <rect x="796" y="50" width="92" height="60" rx="6" fill="#8a5a12"/>
+    <text x="842" y="76">8 Human</text><text x="842" y="94">gate</text>
+    <rect x="12" y="170" width="210" height="52" rx="6" fill="#7a1f2b"/>
+    <text x="117" y="192">Ticket or KB unavailable</text><text x="117" y="210">fail closed, no draft</text>
+    <rect x="236" y="170" width="212" height="52" rx="6" fill="#7a1f2b"/>
+    <text x="342" y="192">Trigger or low confidence</text><text x="342" y="210">holding reply, escalate</text>
+    <rect x="684" y="170" width="204" height="52" rx="6" fill="#7a1f2b"/>
+    <text x="786" y="192">Issue found</text><text x="786" y="210">fix once, repeat</text>
+  </g>
+  <g stroke="#b7c4cc" stroke-width="2" fill="none" marker-end="url(#ah)">
+    <line x1="112" y1="80" x2="122" y2="80"/><line x1="224" y1="80" x2="234" y2="80"/>
+    <line x1="336" y1="80" x2="346" y2="80"/><line x1="448" y1="80" x2="458" y2="80"/>
+    <line x1="560" y1="80" x2="570" y2="80"/><line x1="672" y1="80" x2="682" y2="80"/>
+    <line x1="784" y1="80" x2="794" y2="80"/>
+    <line x1="62" y1="110" x2="62" y2="168"/><line x1="286" y1="110" x2="200" y2="168"/>
+    <line x1="174" y1="110" x2="270" y2="168"/><line x1="510" y1="110" x2="430" y2="168"/>
+    <line x1="734" y1="110" x2="734" y2="168"/>
+  </g>
+</svg>
