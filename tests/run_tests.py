@@ -14,6 +14,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures"
+# Hardening files are repository tooling, not part of the skill (see the submission set).
+# Matched by top-level name only.
+REPO_INFRA = {".git", ".githooks", ".github", ".gitignore", "CLAUDE.md"}
+
+
+def skill_files():
+    for p in ROOT.rglob("*"):
+        if p.relative_to(ROOT).parts[0] not in REPO_INFRA:
+            yield p
+
+
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "scripts"))
 import reply_lint as rl  # noqa: E402
@@ -411,7 +422,7 @@ class TestPatternsData(unittest.TestCase):
 
 
 FORBIDDEN = ["cu" + "rl | s" + "h", "cu" + "rl | ba" + "sh", "." + "env", "." + "mcp.json", "<" + "!--"]
-SPEC_TOOLS = "[Read, Grep, Write, Helpdesk:get_ticket, KnowledgeBase:search]"
+SPEC_TOOLS = "Read, Grep, Write, Helpdesk:get_ticket, KnowledgeBase:search"
 SLUG = "standardizing-support-replies"
 
 
@@ -426,12 +437,12 @@ class TestSkillValidator(unittest.TestCase):
         self.assertRegex(self.fm, r"(?m)^name: " + SLUG + "$")
         self.assertLessEqual(len(SLUG), 64)
         self.assertFalse({"claude", "anthropic"} & set(SLUG.split("-")))
-        desc = re.search(r"description: >-\n((?:  .*\n?)+)", self.fm).group(1)
+        desc = re.search(r"(?m)^description: (.+)$", self.fm).group(1)
         desc = " ".join(l.strip() for l in desc.splitlines())
         self.assertLessEqual(len(desc), 1024)
         self.assertNotRegex(desc, r"[<>]")
         self.assertIn("Use when", desc)
-        self.assertIn("allowed-tools: " + SPEC_TOOLS, self.fm)
+        self.assertRegex(self.fm, r"(?m)^allowed-tools: " + re.escape(SPEC_TOOLS) + r"$")
         self.assertIn("license: MIT", self.fm)
         self.assertIn("owner: ACME", self.fm)
         self.assertNotIn("TODO", self.fm)
@@ -463,7 +474,7 @@ class TestSkillValidator(unittest.TestCase):
         self.assertFalse(list(ROOT.rglob("*.pyc")))
 
     def test_no_forbidden_or_hidden_content(self):
-        for p in ROOT.rglob("*"):
+        for p in skill_files():
             if not p.is_file() or p.name == "LICENSE":
                 continue
             if p.suffix not in (".md", ".json", ".py", ".svg", ".txt", ""):
@@ -487,7 +498,7 @@ class TestSkillValidator(unittest.TestCase):
 
     def test_no_absolute_paths(self):
         pat = re.compile(r"[A-Za-z]:\\\\?Users|/home/\w+|/Users/\w+")
-        for p in ROOT.rglob("*"):
+        for p in skill_files():
             if p.is_file() and p.suffix in (".md", ".py", ".json", ".svg"):
                 self.assertIsNone(pat.search(p.read_text(encoding="utf-8")), p.name)
 
