@@ -1,18 +1,16 @@
 ---
 name: standardizing-support-replies
-description: >-
-  Drafts accurate, on-brand customer support replies grounded in approved knowledge-base articles, matching tone and policy, with escalation when confidence is low. Use when an agent is answering a support ticket, chat, or email.
+description: Drafts accurate, on-brand customer support replies grounded in approved knowledge-base articles, matching tone and policy, with escalation when confidence is low. Use when an agent is answering a support ticket, chat, or email.
 license: MIT
-allowed-tools: [Read, Grep, Write, Helpdesk:get_ticket, KnowledgeBase:search]
+allowed-tools: Read, Grep, Write, Helpdesk:get_ticket, KnowledgeBase:search
 metadata:
   version: 0.1.0
   category: Customer Support
   maturity: beta
   owner: ACME
   deployment: Enterprise-integrated (read-scoped helpdesk + KB)
-  tags: [customer, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity]
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+  tags: "customer, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Standardizing Support Replies
