@@ -466,7 +466,10 @@ class TestSkillValidator(unittest.TestCase):
         for f in ("README.md", "LICENSE", ".gitattributes", "assets/banner.svg", "assets/flow.svg",
                   "assets/scorecard.svg", "data/patterns.json", "tests/eval.json", "tests/TEST-REPORT.md"):
             self.assertTrue((ROOT / f).is_file(), f)
-        self.assertEqual((ROOT / ".gitattributes").read_text().strip(), "* text=auto eol=lf")
+        lines = [x for x in (ROOT / ".gitattributes").read_text().splitlines() if x.strip()]
+        self.assertEqual(lines[0], "* text=auto eol=lf")
+        for x in lines[1:]:
+            self.assertRegex(x, r"^(\.githooks/|\.github/|\.gitignore|CLAUDE\.md) export-ignore$")
 
     def test_no_baseline_or_pycache_or_temp(self):
         self.assertFalse(list(ROOT.rglob("*baseline*")))
